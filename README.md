@@ -1,0 +1,1 @@
+# BigData3Web. Data visualization on the web is done. Data saved from PosServer follows the data path. Posserver>Kafka>Spark>Cassandra. Then the data saved to the cassandra is opened to web via spark and that appç For more information look Porject 2 and 3 descriptions.

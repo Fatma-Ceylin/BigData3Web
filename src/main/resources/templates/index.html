@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Scott Database</title>
+
+    <style>
+        body { font-family: Arial; background: #eef2f3; padding: 20px; }
+        h1 { margin-bottom: 10px; }
+
+        .total-box {
+            background: #0056d2;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .dept-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .dept-box {
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td { padding: 10px; border: 1px solid #ccc; font-size: 14px; }
+        th { background: #007bff; color: white; }
+        tr:hover { background: #eef; }
+
+        img { width: 50px; border-radius: 5px; }
+
+        .detail-button {
+            background: #28a745;
+            color: white;
+            padding: 5px 8px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .add-btn {
+            background:#17a2b8;
+            padding: 8px 12px;
+            color:white;
+            text-decoration:none;
+            border-radius:4px;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Scott Employee List</h1>
+
+<div class="total-box">
+    Overall Total Expense <b th:text="${systemTotal}"></b> ₺
+</div>
+
+<a th:href="@{/add}" class="add-btn">+ Add</a>
+
+
+<div class="dept-container">
+
+    <div class="dept-box" style="background:#007bff;">
+        ACCOUNTING (10): <b th:text="${dept10}"></b> ₺
+    </div>
+
+    <div class="dept-box" style="background:#28a745;">
+        RESEARCH (20): <b th:text="${dept20}"></b> ₺
+    </div>
+
+    <div class="dept-box" style="background:#17a2b8;">
+        SALES (30): <b th:text="${dept30}"></b> ₺
+    </div>
+
+    <div class="dept-box" style="background:#ffc107; color:black;">
+        OPERATIONS (40): <b th:text="${dept40}"></b> ₺
+    </div>
+
+</div>
+
+<br>
+
+<table>
+    <thead>
+    <tr>
+        <th>Image</th>
+        <th>EmpNo</th>
+        <th>Name</th>
+        <th>Job</th>
+        <th>Dept</th>
+        <th>Personal Total Expense</th>
+        <th>Details</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="e : ${emps}">
+        <td><img th:src="${e.imgUrl}"></td>
+        <td th:text="${e.empno}"></td>
+        <td th:text="${e.ename}"></td>
+        <td th:text="${e.job}"></td>
+        <td th:text="${e.deptno}"></td>
+        <td th:text="${e.totalExpense} + ' ₺'"></td>
+        <td>
+            <a th:href="@{|/${e.empno}|}" class="detail-button">Detail</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

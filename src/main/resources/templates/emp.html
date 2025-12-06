@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Detail</title>
+
+    <style>
+        body { background:#f1f3f4; font-family: Arial; padding: 20px; }
+        .card {
+            background:white;padding:20px;border-radius:6px;
+            width:450px; box-shadow:0 2px 6px rgba(0,0,0,.15);
+        }
+        img { width:150px;border-radius:6px;margin-bottom:12px; }
+        table { width:100%; border-collapse:collapse; margin-top:15px; }
+        th,td { border:1px solid #ccc; padding:8px; }
+        th { background:#007bff;color:white; }
+        .back { margin-top:15px; display:inline-block; text-decoration:none; }
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+    <h2 th:text="${emp.ename}"></h2>
+    <img th:src="${emp.imgUrl}" alt="image">
+
+    <p><b>No:</b> <span th:text="${emp.empno}"></span></p>
+    <p><b>Job:</b> <span th:text="${emp.job}"></span></p>
+    <p><b>Dept:</b> <span th:text="${emp.deptno}"></span></p>
+
+    <hr>
+
+    <h3>Total Expense <span th:text="${total}"></span> ₺</h3>
+
+    <h3>Expense List</h3>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Item Count</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        <tr th:each="ex : ${expenses}">
+            <td th:text="${ex.dateTime}"></td>
+            <td th:text="${ex.description}"></td>
+            <td th:text="${ex.type}"></td>
+            <td th:text="${ex.count}"></td>
+            <td th:text="${ex.payment}"></td>
+            <td th:text="${ex.total}"></td>
+        </tr>
+    </table>
+
+    <a href="/" class="back"> Go Back</a>
+</div>
+
+</body>
+</html>
